@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexa Tools | Premium Digital Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="bg-[#0a0a0a] text-white font-['Inter'] antialiased">
+<div class="cursor-dot-outline"></div>
+<div class="cursor-dot"></div>
+    <a href="https://wa.me/923295459976" class="fixed bottom-8 left-8 z-50 whatsapp-original flex items-center justify-center" target="_blank">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="pulse-green"></span>
+    </a>
+
+<div id="ai-chat-toggle" class="fixed bottom-8 right-8 z-[9999] ai-bot-premium flex items-center justify-center cursor-pointer">
+        <div class="bot-icon-inner">
+            <i data-lucide="sparkles" class="w-6 h-6 text-black"></i>
+        </div>
+        <span class="pulse-white"></span>
+    </div>
+
+    <div id="ai-chat-box" class="fixed bottom-24 right-8 w-[350px] bg-[#111] border border-white/10 rounded-3xl z-[9998] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.7)] flex-col hidden">
+        <div class="bg-gradient-to-r from-[#1a1a1a] to-[#222] p-5 border-b border-white/5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <div>
+                    <p class="text-xs font-black uppercase tracking-tight text-white">Nexa Intelligence</p>
+                    <p class="text-[9px] text-gray-500 uppercase tracking-widest">Active Now</p>
+                </div>
+            </div>
+            <i data-lucide="minus" class="w-5 h-5 cursor-pointer hover:text-gray-400 text-white" id="close-chat"></i>
+        </div>
+
+        <div class="h-80 p-5 overflow-y-auto space-y-4 custom-scrollbar" id="chat-content">
+            <div class="flex flex-col gap-1 max-w-[85%]">
+                <p class="bg-white/5 border border-white/5 p-3 rounded-2xl rounded-tl-none text-xs leading-relaxed text-gray-300">
+                    Welcome to Nexa Tools. How can I assist you with our premium vault today?
+                </p>
+            </div>
+        </div>
+
+        <div class="p-4 bg-[#0a0a0a] flex gap-2">
+            <input type="text" id="chat-input" placeholder="Ask anything..." class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs w-full text-white focus:outline-none focus:border-white/30">
+            <button id="send-chat" class="bg-white text-black p-3 rounded-xl hover:bg-gray-200 transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="order-popup" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-xl hidden px-6">
+        <div class="bg-[#111] border border-white/10 p-10 rounded-[40px] max-w-sm w-full text-center">
+            <h3 class="text-xs font-black text-gray-500 uppercase tracking-[0.3em] mb-4">Vault Confirmation</h3>
+            <p class="text-gray-300 text-sm mb-8">You are requesting access for:<br><span id="selected-tool-name" class="text-white font-black text-2xl tracking-tighter"></span></p>
+            <div class="flex flex-col gap-3">
+                <button id="confirm-order" class="w-full py-4 rounded-2xl bg-white text-black text-[11px] font-black uppercase tracking-widest hover:bg-green-500 transition-colors">Confirm & Open WhatsApp</button>
+                <button id="cancel-popup" class="w-full py-4 rounded-2xl bg-transparent border border-white/10 text-[11px] font-bold uppercase tracking-widest hover:bg-white/5 transition">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-40 bg-[#0a0a0a]/60 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-black tracking-tighter uppercase italic">Nexa Tools</span>
+            </div>
+            <div class="hidden md:flex gap-10 text-[10px] font-black text-gray-500 uppercase tracking-[0.3em]">
+                <a href="#tools" class="hover:text-white transition">Inventory</a>
+                <a href="#pricing" class="hover:text-white transition">Bundles</a>
+                <a href="#features" class="hover:text-white transition">Features</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-44 pb-24 px-6 text-center">
+        <div class="hero-glow"></div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <span class="inline-block px-4 py-1 rounded-full border border-white/10 bg-white/5 text-[10px] font-bold tracking-widest uppercase mb-8">Premium Tool Ecosystem</span>
+            <h1 class="text-6xl md:text-9xl font-black mb-8 tracking-tighter leading-[0.9]">ALL PREMIUM.<br><span class="text-gray-600">ONE VAULT.</span></h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">Stop paying full price. Get instant access to ChatGPT Plus, Midjourney, Canva, and SEO suites at unbeatable agency rates.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#pricing" class="bg-white text-black px-12 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:scale-105 transition-transform">Get Access Now</a>
+                <a href="#tools" class="bg-[#151515] border border-white/10 text-white px-12 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#222] transition">View Inventory</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="py-24 px-6 bg-[#080808]">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20">
+                <h2 class="text-4xl font-black uppercase tracking-tighter">Tool Inventory</h2>
+                <div class="w-20 h-1 bg-white mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="text-white text-xs font-black uppercase tracking-widest mb-6 border-b border-white/10 pb-2">✍️ Writing & Grammar</h3>
+                    <ul class="space-y-2">
+                        <li class="tool-item">Grammarly Premium</li>
+                        <li class="tool-item">QuillBot Gold</li>
+                        <li class="tool-item">Turnitin Account</li>
+                        <li class="tool-item">Jasper AI</li>
+                        <li class="tool-item">Copy.ai</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-xs font-black uppercase tracking-widest mb-6 border-b border-white/10 pb-2">🎨 Design & Creative</h3>
+                    <ul class="space-y-2">
+                        <li class="tool-item">Canva Pro</li>
+                        <li class="tool-item">Adobe Master Collection</li>
+                        <li class="tool-item">Midjourney Pro</li>
+                        <li class="tool-item">Figma Enterprise</li>
+                        <li class="tool-item">CapCut Desktop</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-xs font-black uppercase tracking-widest mb-6 border-b border-white/10 pb-2">📈 SEO & Marketing</h3>
+                    <ul class="space-y-2">
+                        <li class="tool-item">Ahrefs Agency</li>
+                        <li class="tool-item">SEMrush Guru</li>
+                        <li class="tool-item">Ubersuggest Pro</li>
+                        <li class="tool-item">Surfer SEO</li>
+                        <li class="tool-item">Moz Pro</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-xs font-black uppercase tracking-widest mb-6 border-b border-white/10 pb-2">💻 Dev & Business</h3>
+                    <ul class="space-y-2">
+                        <li class="tool-item">GitHub Copilot</li>
+                        <li class="tool-item">Cursor AI</li>
+                        <li class="tool-item">Notion Personal Pro</li>
+                        <li class="tool-item">Slack Enterprise</li>
+                        <li class="tool-item">ElevenLabs AI</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-24 px-6 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-black uppercase tracking-tighter mb-4">Value Bundles</h2>
+                <p class="text-gray-500 uppercase tracking-widest text-[10px]">Professional Grade ROI</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="pricing-card">
+                    <span class="text-[10px] bg-white/10 text-gray-400 px-3 py-1 font-bold uppercase tracking-widest rounded-full">Academic</span>
+                    <h3 class="text-2xl font-black mt-4 mb-2 uppercase tracking-tighter">Student Pack</h3>
+                    <div class="text-4xl font-black mb-8">$15<span class="text-sm text-gray-600 uppercase">/mo</span></div>
+                    <ul class="space-y-4 mb-10 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> Grammarly Premium</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> Turnitin Account</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> QuillBot Gold</li>
+                    </ul>
+                    <button class="w-full py-4 bg-white/5 border border-white/10 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all">Buy Student Pack</button>
+                </div>
+
+                <div class="pricing-card border-white/40 bg-white/5 scale-105 shadow-[0_0_50px_rgba(255,255,255,0.05)] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-white text-black text-[10px] px-4 py-2 font-black uppercase">Most Popular</div>
+                    <span class="text-[10px] bg-white text-black px-3 py-1 font-bold uppercase tracking-widest rounded-full">Pro User</span>
+                    <h3 class="text-2xl font-black mt-4 mb-2 uppercase tracking-tighter">Freelancer Pack</h3>
+                    <div class="text-4xl font-black mb-8">$39<span class="text-sm text-gray-600 uppercase">/mo</span></div>
+                    <ul class="space-y-4 mb-10 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> ChatGPT Plus (Original)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> Canva Pro</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> CapCut Desktop</li>
+                    </ul>
+                    <button class="w-full py-4 bg-white text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:invert transition-all">Buy Freelancer Pack</button>
+                </div>
+
+                <div class="pricing-card">
+                    <span class="text-[10px] bg-white/10 text-gray-400 px-3 py-1 font-bold uppercase tracking-widest rounded-full">Ultimate</span>
+                    <h3 class="text-2xl font-black mt-4 mb-2 uppercase tracking-tighter">Agency Pack</h3>
+                    <div class="text-4xl font-black mb-8">$89<span class="text-sm text-gray-600 uppercase">/mo</span></div>
+                    <ul class="space-y-4 mb-10 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> All Freelancer Tools</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> Midjourney Pro</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-white"></i> Ahrefs Agency Access</li>
+                    </ul>
+                    <button class="w-full py-4 bg-white/5 border border-white/10 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all">Buy Agency Pack</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 text-center px-6">
+        <div class="flex flex-col items-center gap-4">
+            <div class="flex items-center gap-3 opacity-30 grayscale">
+                <span class="text-[10px] font-black uppercase tracking-[0.4em]">Nexa Tools Vault</span>
+            </div>
+            <p class="text-[11px] text-gray-500 font-medium tracking-widest uppercase">
+                Designed & Developed by <a href="https://axxrodigital.vercel.app" target="_blank" rel="noopener noreferrer" class="text-white hover:underline transition-all">Axxro Digital</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</body>
+</html>
